@@ -67,6 +67,7 @@ Start the server
 |`JOB_DEFINITIONS_TASK_TILES_DELETION`|Task name.                                                                |tiles-deletion               |
 |`JOB_DEFINITIONS_TASK_POLYGON_PARTS`|Task name.                                                                |polygon-parts                |
 |`JOB_DEFINITIONS_TASK_FINALIZE`     |Task name.                                                                |finalize                     |
+|`EXPORT_ERROR_CALLBACK_TASKS`       |JSON array of export task types whose failure fails the job and sends the error callback. Names must match the `JOB_DEFINITIONS_TASK_*` values. The finalize task is always ignored.|["init","tilesExporting","polygon-parts"]|
 |`HTTP_RETRY_ATTEMPTS`               |How many retries should the service make if a request fails.              |5                            |
 |`HTTP_RETRY_DELAY`                  |The delay between each http retry if a request fails.                     |exponential                  |
 |`HTTP_RETRY_RESET_TIMEOUT`          |Defines if the timeout should be reset between retries                    |true                         |

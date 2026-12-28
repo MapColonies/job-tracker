@@ -47,6 +47,7 @@ data:
   JOB_DEFINITIONS_SUSPENDING_TASKS: {{ $suspendingTaskTypes | quote }}
   INGESTION_TASKS_FLOW: {{ .Values.taskFlowManager.ingestionTasksFlow | toJson | quote }}
   EXPORT_TASKS_FLOW: {{ .Values.taskFlowManager.exportTasksFlow | toJson | quote }}
+  EXPORT_ERROR_CALLBACK_TASKS: {{ .Values.taskFlowManager.exportErrorCallbackTasks | toJson | quote }}
   DELETE_CACHE_TASKS_FLOW: {{ .Values.taskFlowManager.deleteCacheTasksFlow | toJson | quote }}
   DELETE_LAYER_TASKS_FLOW: {{ .Values.taskFlowManager.deleteLayerTasksFlow | toJson | quote }}
   {{- with .Values.configManagement }}

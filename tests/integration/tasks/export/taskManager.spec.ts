@@ -172,37 +172,41 @@ describe('tasks', function () {
       expect(response).toSatisfyApiSpec();
     });
 
-    it('should return 200 and create finalize task when getting failed task of export job', async () => {
-      // mocks
-      const mockExportJob = getExportJobMock();
-      const mockExportTask = getTaskMock(mockExportJob.id, {
-        type: jobDefinitionsConfig.tasks.export,
-        status: OperationStatus.FAILED,
-        reason: 'reason',
-      });
+    it.each(['init', 'export', 'polygonParts'] as const)(
+      'should return 200 and create finalize task when getting failed %s task of export job',
+      async (taskName) => {
+        setValue('jobDefinitions.suspendingTaskTypes', ['polygon-parts']);
+        // mocks
+        const mockExportJob = getExportJobMock();
+        const mockExportTask = getTaskMock(mockExportJob.id, {
+          type: jobDefinitionsConfig.tasks[taskName],
+          status: OperationStatus.FAILED,
+          reason: 'reason',
+        });
 
-      const mockExportErrorFinalizeTaskParams = {
-        parameters: { callbacksSent: false, type: ExportFinalizeType.Error_Callback },
-        type: jobDefinitionsConfig.tasks.finalize,
-        blockDuplication: false,
-      };
-      nock(jobManagerConfigMock.jobManagerBaseUrl)
-        .get(`/jobs/${mockExportJob.id}`)
-        .query({ shouldReturnTasks: false })
-        .reply(httpStatusCodes.OK, mockExportJob);
-      nock(jobManagerConfigMock.jobManagerBaseUrl).post('/tasks/find', { id: mockExportTask.id }).reply(httpStatusCodes.OK, [mockExportTask]);
-      nock(jobManagerConfigMock.jobManagerBaseUrl)
-        .post(`/jobs/${mockExportJob.id}/tasks`, mockExportErrorFinalizeTaskParams)
-        .reply(httpStatusCodes.CREATED);
-      nock(jobManagerConfigMock.jobManagerBaseUrl)
-        .put(`/jobs/${mockExportJob.id}`, { status: OperationStatus.FAILED, reason: mockExportTask.reason })
-        .reply(httpStatusCodes.OK);
-      // action
-      const response = await requestSender.handleTaskNotification(mockExportTask.id);
-      // expectation
-      expect(response.status).toBe(httpStatusCodes.OK);
-      expect(response).toSatisfyApiSpec();
-    });
+        const mockExportErrorFinalizeTaskParams = {
+          parameters: { callbacksSent: false, type: ExportFinalizeType.Error_Callback },
+          type: jobDefinitionsConfig.tasks.finalize,
+          blockDuplication: false,
+        };
+        nock(jobManagerConfigMock.jobManagerBaseUrl)
+          .get(`/jobs/${mockExportJob.id}`)
+          .query({ shouldReturnTasks: false })
+          .reply(httpStatusCodes.OK, mockExportJob);
+        nock(jobManagerConfigMock.jobManagerBaseUrl).post('/tasks/find', { id: mockExportTask.id }).reply(httpStatusCodes.OK, [mockExportTask]);
+        nock(jobManagerConfigMock.jobManagerBaseUrl)
+          .post(`/jobs/${mockExportJob.id}/tasks`, mockExportErrorFinalizeTaskParams)
+          .reply(httpStatusCodes.CREATED);
+        nock(jobManagerConfigMock.jobManagerBaseUrl)
+          .put(`/jobs/${mockExportJob.id}`, { status: OperationStatus.FAILED, reason: mockExportTask.reason })
+          .reply(httpStatusCodes.OK);
+        // action
+        const response = await requestSender.handleTaskNotification(mockExportTask.id);
+        // expectation
+        expect(response.status).toBe(httpStatusCodes.OK);
+        expect(response).toSatisfyApiSpec();
+      }
+    );
 
     it('should return 200 and complete job when getting completed export finalize task', async () => {
       const mockExportJob = getExportJobMock();
@@ -561,6 +565,8 @@ describe('tasks', function () {
     ])(
       'should return 200 and apply correct job failure logic when $taskType task fails in $jobType job',
       async ({ getJobMock, taskTypeKey, reason }) => {
+        // init is not on the error callback list here, so the job is only failed
+        setValue('taskFlowManager.exportErrorCallbackTasks', ['tilesExporting']);
         // mocks
         const jobMock = getJobMock();
         const taskMock = getTaskMock(jobMock.id, {

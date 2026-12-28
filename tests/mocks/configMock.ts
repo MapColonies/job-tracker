@@ -104,6 +104,7 @@ const registerDefaultConfig = (): void => {
       exportTasksFlow: ['init', 'tilesExporting', 'polygon-parts', 'finalize'],
       deleteCacheTasksFlow: ['tiles-deletion'],
       deleteLayerTasksFlow: ['delete', 'tiles-deletion'],
+      exportErrorCallbackTasks: ['init', 'tilesExporting', 'polygon-parts'],
     },
   };
 

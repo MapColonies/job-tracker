@@ -132,6 +132,10 @@ taskFlowManager:
   - tilesExporting
   - polygon-parts
   - finalize
+  exportErrorCallbackTasks:
+  - init
+  - tilesExporting
+  - polygon-parts
   deleteCacheTasksFlow:
   - tiles-deletion
   deleteLayerTasksFlow:
