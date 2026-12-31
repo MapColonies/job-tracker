@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.1.0](https://github.com/MapColonies/job-tracker/compare/v6.0.1...v6.1.0) (2026-12-31)
+
+
+### Features
+
+* send the export error callback for configurable failed tasks (MAPCO-13250) ([#82](https://github.com/MapColonies/job-tracker/issues/82)) ([0af9642](https://github.com/MapColonies/job-tracker/commit/0af96429a8ec8c59fd0444625af6d6fc6c5fc737))
+
 ## [6.0.1](https://github.com/MapColonies/job-tracker/compare/v6.0.0...v6.0.1) (2026-11-25)
 
 
