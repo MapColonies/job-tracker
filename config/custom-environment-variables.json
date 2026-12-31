@@ -104,6 +104,10 @@
     "deleteLayerTasksFlow": {
       "__name": "DELETE_LAYER_TASKS_FLOW",
       "__format": "json"
+    },
+    "exportErrorCallbackTasks": {
+      "__name": "EXPORT_ERROR_CALLBACK_TASKS",
+      "__format": "json"
     }
   }
 }

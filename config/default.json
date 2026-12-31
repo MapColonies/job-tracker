@@ -73,6 +73,7 @@
   "taskFlowManager": {
     "ingestionTasksFlow": ["validation", "create-merge-tasks", "tilesMerging", "finalize"],
     "exportTasksFlow": ["init", "tilesExporting", "polygon-parts", "finalize"],
+    "exportErrorCallbackTasks": ["init", "tilesExporting", "polygon-parts"],
     "deleteCacheTasksFlow": ["tiles-deletion"],
     "deleteLayerTasksFlow": ["delete", "tiles-deletion"]
   }
